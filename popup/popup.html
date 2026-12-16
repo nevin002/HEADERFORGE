@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeaderForge</title>
+  <link rel="stylesheet" href="../styles/global.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="popup-brand">
+        <img src="../assets/icons/icon32.png" alt="HeaderForge" />
+        <span class="popup-title">HeaderForge</span>
+        <span id="status-badge" class="badge badge-green">ON</span>
+      </div>
+      <label class="switch" title="Enable/Disable all rules">
+        <input type="checkbox" id="global-toggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div id="popup-alert" class="alert hidden"></div>
+
+    <form id="quick-add-form" class="popup-card">
+      <div class="input-row">
+        <input type="text" id="q-name" placeholder="Header Name (e.g. X-Custom-Header)" required />
+        <input type="text" id="q-value" placeholder="Header Value" required />
+      </div>
+      <div class="domain-row">
+        <input type="text" id="q-domain" placeholder="Domain (e.g. localhost)" required />
+        <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+      </div>
+    </form>
+
+    <section class="popup-card">
+      <div class="list-header">
+        <span class="section-label">Custom Headers (<span id="hdr-count">0</span>)</span>
+        <button type="button" id="emergency-disable-btn" class="btn-link-danger">Disable All</button>
+      </div>
+      <div id="headers-list" class="header-mini-list">
+        <div class="muted-text">No custom headers yet.</div>
+      </div>
+    </section>
+
+    <footer class="popup-footer">
+      <span id="current-domain" class="muted-text mono"></span>
+      <a href="#" id="open-dashboard-link" class="footer-link">Full Toolkit ↗</a>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeaderForge — Settings</title>
+  <link rel="stylesheet" href="../styles/global.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Configure appearance, local retention, privacy redaction, and configuration backups.</p>
+        </div>
+      </header>
+
+      <div id="settings-alert" class="alert hidden"></div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Preferences</h2>
+        </div>
+        <form id="settings-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="set-theme">Theme</label>
+              <select id="set-theme">
+                <option value="dark">Dark (Default)</option>
+                <option value="light">Light</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set-default-profile">Default Testing Profile</label>
+              <select id="set-default-profile">
+                <option value="">None</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="set-retention">Request History Retention (20-1000)</label>
+              <input type="number" id="set-retention" min="20" max="1000" value="200" />
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px;">
+              <input type="checkbox" id="set-redact" checked />
+              Redact sensitive headers (Authorization, Cookie, API keys, tokens) in Request Inspector
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px;">
+              <input type="checkbox" id="set-notifications" />
+              Enable security analysis notifications
+            </label>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Configuration &amp; Data Management</h2>
+        </div>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" id="export-all-btn" class="btn">Export All Configurations</button>
+          <label class="btn" style="cursor:pointer;">
+            Import Configuration
+            <input type="file" id="import-all-input" accept=".json" class="hidden" />
+          </label>
+          <button type="button" id="clear-data-btn" class="btn">Clear Local Logs &amp; History</button>
+          <button type="button" id="reset-ext-btn" class="btn btn-danger">Reset Extension</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">About HeaderForge</h2>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div><strong>Name:</strong> HeaderForge</div>
+          <div><strong>Category:</strong> Web Application Security Testing</div>
+          <div><strong>Platform:</strong> Google Chrome (Manifest V3)</div>
+          <div><strong>Version:</strong> 1.0.0</div>
+        </div>
+        <div class="alert alert-warning" style="margin-bottom:0;">
+          <strong>Disclaimer:</strong> HeaderForge is intended for authorized security testing and educational purposes. Use only on systems you own or have explicit permission to assess.
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

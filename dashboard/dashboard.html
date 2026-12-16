@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeaderForge — Dashboard</title>
+  <link rel="stylesheet" href="../styles/global.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Security Operations Dashboard</h1>
+          <p class="page-subtitle">Real-time overview of active header rules, profiles, monitored traffic, and response findings.</p>
+        </div>
+        <div class="toolbar" style="margin-bottom:0;">
+          <span id="ext-status-badge" class="badge badge-green">Active</span>
+          <label class="switch" title="Global Rule Engine Toggle">
+            <input type="checkbox" id="dash-global-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </header>
+
+      <div id="dash-alert" class="alert hidden"></div>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Current Target / Tab</div>
+          <div id="stat-domain" class="stat-value small">N/A</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active DNR Rules</div>
+          <div id="stat-active-rules" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Saved Profiles</div>
+          <div id="stat-profiles" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Monitored Requests</div>
+          <div id="stat-requests" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Security Findings</div>
+          <div id="stat-findings" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Testing Profile</div>
+          <div id="stat-active-profile" class="stat-value small">None</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Quick Actions</h2>
+        </div>
+        <div class="quick-actions-grid">
+          <a href="../pages/headers.html" class="btn btn-primary">+ Add Header</a>
+          <button type="button" id="qa-analyze-btn" class="btn">Analyze Current Website</button>
+          <a href="../pages/presets.html" class="btn">Create Profile</a>
+          <a href="../pages/inspector.html" class="btn">Open Request Inspector</a>
+          <button type="button" id="qa-disable-all-btn" class="btn btn-danger">Disable All Rules</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Recent Activity</h2>
+          <span class="badge badge-muted">Local Event Log</span>
+        </div>
+        <div id="activity-container"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

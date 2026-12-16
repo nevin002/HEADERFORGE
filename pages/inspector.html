@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeaderForge — Request Inspector</title>
+  <link rel="stylesheet" href="../styles/global.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Request Inspector</h1>
+          <p class="page-subtitle">Local HTTP metadata captured via Chrome Manifest V3 WebRequest API. Sensitive headers are redacted by default.</p>
+        </div>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" id="refresh-req-btn" class="btn">Refresh</button>
+          <button type="button" id="export-req-btn" class="btn">Export Metadata</button>
+          <button type="button" id="clear-req-btn" class="btn btn-danger">Clear History</button>
+        </div>
+      </header>
+
+      <div id="inspector-alert" class="alert hidden"></div>
+
+      <section class="panel">
+        <div class="toolbar">
+          <input type="search" id="req-search" placeholder="Search URL, domain, or resource type..." style="min-width:220px; flex:1;" />
+          <input type="text" id="req-domain-filter" placeholder="Domain filter" style="width:160px;" />
+          <select id="req-method-filter">
+            <option value="">All Methods</option>
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+            <option value="OPTIONS">OPTIONS</option>
+            <option value="HEAD">HEAD</option>
+          </select>
+          <select id="req-status-filter">
+            <option value="">All Statuses</option>
+            <option value="2xx">2xx</option>
+            <option value="3xx">3xx</option>
+            <option value="4xx">4xx</option>
+            <option value="5xx">5xx</option>
+          </select>
+        </div>
+
+        <div class="table-wrap" style="max-height:320px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Domain</th>
+                <th>Type</th>
+                <th>URL</th>
+              </tr>
+            </thead>
+            <tbody id="req-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="req-detail-panel" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">Inspected Request Details</h2>
+          <span id="detail-url" class="mono" style="font-size:11.5px; color:var(--text-secondary); word-break:break-all;"></span>
+        </div>
+        <div class="form-grid">
+          <div>
+            <h3 style="font-size:12.5px; margin:0 0 8px;">Request Headers</h3>
+            <div id="detail-req-headers" class="log-list"></div>
+          </div>
+          <div>
+            <h3 style="font-size:12.5px; margin:0 0 8px;">Response Headers</h3>
+            <div id="detail-resp-headers" class="log-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Manifest V3 Inspection Limitations</h2>
+        </div>
+        <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:12px;">
+          <li><strong>No unrestricted body capture:</strong> Chrome MV3 <code>webRequest</code> does not expose full request/response bodies to non-enterprise extensions.</li>
+          <li><strong>Browser-internal &amp; restricted headers:</strong> <code>chrome://</code>, <code>chrome-extension://</code>, and certain browser-controlled headers are excluded.</li>
+          <li><strong>Cross-origin, Service Workers &amp; WebSockets:</strong> Service worker fetch internals and WebSocket frame payloads are outside HTTP header inspection scope.</li>
+          <li><strong>Privacy &amp; Redaction:</strong> History is stored locally only. Sensitive headers (<code>Authorization</code>, <code>Cookie</code>, tokens) are redacted by default.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="inspector.js"></script>
+</body>
+</html>

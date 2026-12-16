@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeaderForge — Testing Presets</title>
+  <link rel="stylesheet" href="../styles/global.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">HTTP Header Testing Presets</h1>
+          <p class="page-subtitle">Predefined &amp; custom security testing profiles. Presets require an explicit domain scope and user activation.</p>
+        </div>
+      </header>
+
+      <div id="presets-alert" class="alert hidden"></div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Activation Scope</h2>
+          <span id="active-preset-indicator" class="badge badge-muted">No Active Profile</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="preset-target-domain">Target Domain for Activation *</label>
+            <input type="text" id="preset-target-domain" placeholder="e.g., localhost:3000 or example.com" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:12px;">
+              <input type="checkbox" id="preset-include-subdomains" /> Include subdomains
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section id="presets-list" class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));"></section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="preset-form-title" class="panel-title">Create Custom Preset</h2>
+          <button type="button" id="cancel-preset-edit" class="btn btn-sm hidden">Cancel Edit</button>
+        </div>
+        <form id="preset-form">
+          <input type="hidden" id="edit-preset-id" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="preset-name">Preset Name *</label>
+              <input type="text" id="preset-name" placeholder="e.g., Internal API QA Profile" required />
+            </div>
+            <div class="field">
+              <label for="preset-desc">Description</label>
+              <input type="text" id="preset-desc" placeholder="Purpose of this testing profile" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="preset-headers-text">Headers (one per line: Header-Name: Header-Value)</label>
+            <textarea id="preset-headers-text" rows="4" placeholder="X-Custom-Header: HeaderForge-Test&#10;X-Testing-Mode: enabled"></textarea>
+          </div>
+          <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+            <button type="submit" id="save-preset-btn" class="btn btn-primary">Save Custom Preset</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="presets.js"></script>
+</body>
+</html>

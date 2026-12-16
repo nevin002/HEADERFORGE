@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeaderForge — Reports</title>
+  <link rel="stylesheet" href="../styles/global.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Security Assessment Reports</h1>
+          <p class="page-subtitle">Export structured assessment reports in HTML, JSON, or CSV with sensitive-value redaction.</p>
+        </div>
+      </header>
+
+      <div id="reports-alert" class="alert hidden"></div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Report Configuration</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="rep-domain">Target Domain</label>
+            <input type="text" id="rep-domain" placeholder="e.g., localhost or example.com" />
+          </div>
+          <div class="field">
+            <label for="rep-analysis">Response Analysis Snapshot</label>
+            <select id="rep-analysis">
+              <option value="">Latest Available (or None)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:12px;">
+            <input type="checkbox" id="rep-exclude-sensitive" checked />
+            Exclude sensitive header values (Authorization, Cookie, API keys, tokens)
+          </label>
+        </div>
+        <div class="toolbar" style="margin-top:14px; margin-bottom:0;">
+          <button type="button" id="export-html-btn" class="btn btn-primary">Export HTML Report</button>
+          <button type="button" id="export-json-btn" class="btn">Export JSON Report</button>
+          <button type="button" id="export-csv-btn" class="btn">Export CSV Report</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Report Structure Preview</h2>
+        </div>
+        <pre id="report-preview" class="mono" style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:6px; padding:12px; max-height:360px; overflow:auto; font-size:11.5px; margin:0;"></pre>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="reports.js"></script>
+</body>
+</html>

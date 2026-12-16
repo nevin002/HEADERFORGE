@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeaderForge — Header Manager</title>
+  <link rel="stylesheet" href="../styles/global.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">HTTP Header Manager</h1>
+          <p class="page-subtitle">Configure validated Chrome Declarative Net Request rules scoped to explicit domains.</p>
+        </div>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" id="export-headers-btn" class="btn">Export JSON</button>
+          <label class="btn" style="cursor:pointer;">
+            Import JSON
+            <input type="file" id="import-headers-input" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </header>
+
+      <div id="headers-alert" class="alert hidden"></div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="form-title" class="panel-title">Add Custom Request Header</h2>
+          <button type="button" id="cancel-edit-btn" class="btn btn-sm hidden">Cancel Edit</button>
+        </div>
+        <form id="header-form">
+          <input type="hidden" id="hdr-id" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="hdr-name">Header Name *</label>
+              <input type="text" id="hdr-name" placeholder="e.g., X-Custom-Header" required />
+            </div>
+            <div class="field">
+              <label for="hdr-operation">Operation *</label>
+              <select id="hdr-operation">
+                <option value="set">set (Set / Replace)</option>
+                <option value="append">append (Add value)</option>
+                <option value="remove">remove (Strip header)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hdr-value">Header Value</label>
+              <input type="text" id="hdr-value" placeholder="e.g., HeaderForge-Test" />
+            </div>
+            <div class="field">
+              <label for="hdr-domain">Target Domain *</label>
+              <input type="text" id="hdr-domain" placeholder="e.g., localhost or example.com" required />
+            </div>
+            <div class="field">
+              <label for="hdr-priority">Rule Priority (1-100000)</label>
+              <input type="number" id="hdr-priority" min="1" max="100000" value="1" />
+            </div>
+            <div class="field">
+              <label for="hdr-desc">Description</label>
+              <input type="text" id="hdr-desc" placeholder="Optional testing note" />
+            </div>
+          </div>
+          <div class="toolbar" style="margin-top:12px; margin-bottom:0; justify-content:space-between;">
+            <div style="display:flex; gap:14px; align-items:center;">
+              <label style="display:flex; align-items:center; gap:6px; font-size:12px;">
+                <input type="checkbox" id="hdr-subdomains" /> Include subdomains
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; font-size:12px;">
+                <input type="checkbox" id="hdr-enabled" checked /> Enabled immediately
+              </label>
+            </div>
+            <button type="submit" id="save-hdr-btn" class="btn btn-primary">Add New Header</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Configured Header Rules (<span id="rule-count">0</span>)</h2>
+          <div class="toolbar" style="margin-bottom:0;">
+            <button type="button" id="bulk-enable-btn" class="btn btn-sm">Enable All</button>
+            <button type="button" id="bulk-disable-btn" class="btn btn-sm">Disable All</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="hdr-search" placeholder="Search header name, value, or domain..." style="min-width:240px; flex:1;" />
+          <select id="hdr-filter-status">
+            <option value="all">All Statuses</option>
+            <option value="enabled">Enabled Only</option>
+            <option value="disabled">Disabled Only</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Header Name</th>
+                <th>Header Value</th>
+                <th>Domain</th>
+                <th>Enabled</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="headers-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Browser-Controlled &amp; Restricted Headers Notice</h2>
+        </div>
+        <p style="margin:0; color:var(--text-secondary); font-size:12px;">
+          Chrome Manifest V3 <code>declarativeNetRequest</code> restricts modification of browser-managed framing, routing, and security headers including
+          <code>Host</code>, <code>Content-Length</code>, <code>Transfer-Encoding</code>, <code>Connection</code>, <code>Keep-Alive</code>, <code>Upgrade</code>,
+          and <code>Sec-Fetch-*</code> / <code>Sec-CH-*</code>. Attempting to add these headers is rejected with an explicit explanation rather than silently failing.
+        </p>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="headers.js"></script>
+</body>
+</html>

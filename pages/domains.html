@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeaderForge — Domain Rules</title>
+  <link rel="stylesheet" href="../styles/global.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Domain Rule Manager</h1>
+          <p class="page-subtitle">Scope testing profiles and header rules to explicit domains with strict boundary matching.</p>
+        </div>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" id="export-domains-btn" class="btn">Export JSON</button>
+          <label class="btn" style="cursor:pointer;">
+            Import JSON
+            <input type="file" id="import-domains-input" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </header>
+
+      <div id="domains-alert" class="alert hidden"></div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="dom-form-title" class="panel-title">Add Domain Configuration</h2>
+          <button type="button" id="cancel-dom-edit" class="btn btn-sm hidden">Cancel Edit</button>
+        </div>
+        <form id="domain-form">
+          <input type="hidden" id="dom-id" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="dom-name">Domain / Hostname *</label>
+              <input type="text" id="dom-name" placeholder="e.g., example.com or localhost:3000" required />
+            </div>
+            <div class="field">
+              <label for="dom-profile">Assigned Testing Profile</label>
+              <select id="dom-profile">
+                <option value="">None (Custom Headers Only)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dom-notes">Notes</label>
+              <input type="text" id="dom-notes" placeholder="Scope authorization or notes" />
+            </div>
+          </div>
+          <div class="toolbar" style="margin-top:12px; margin-bottom:0; justify-content:space-between;">
+            <div style="display:flex; gap:14px; align-items:center;">
+              <label style="display:flex; align-items:center; gap:6px; font-size:12px;">
+                <input type="checkbox" id="dom-subdomains" /> Include subdomains
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; font-size:12px;">
+                <input type="checkbox" id="dom-enabled" checked /> Enabled
+              </label>
+            </div>
+            <button type="submit" id="save-dom-btn" class="btn btn-primary">Add Domain</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Configured Domains (<span id="dom-count">0</span>)</h2>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="dom-search" placeholder="Search domains or notes..." style="min-width:240px; flex:1;" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Assigned Profile</th>
+                <th>Associated Rules</th>
+                <th>Enabled</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="domains-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="domains.js"></script>
+</body>
+</html>

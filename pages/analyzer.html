@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeaderForge — Response Analyzer</title>
+  <link rel="stylesheet" href="../styles/global.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Response Security Header Analyzer</h1>
+          <p class="page-subtitle">Context-aware assessment of HTTP response security headers without false-positive severity inflation.</p>
+        </div>
+        <a href="reports.html" class="btn">Export in Reports</a>
+      </header>
+
+      <div id="analyzer-alert" class="alert hidden"></div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Target URL</h2>
+        </div>
+        <div class="toolbar" style="margin-bottom:0;">
+          <input type="url" id="target-url-input" placeholder="https://example.com or http://localhost:3000" style="flex:1; min-width:260px;" />
+          <button type="button" id="analyze-url-btn" class="btn btn-primary">Analyze URL</button>
+          <button type="button" id="analyze-tab-btn" class="btn">Analyze Active Tab</button>
+        </div>
+      </section>
+
+      <section id="summary-section" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Target Domain</div>
+            <div id="sum-domain" class="stat-value small">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Headers Analyzed</div>
+            <div id="sum-total" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Present</div>
+            <div id="sum-present" class="stat-value" style="color:var(--green);">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Missing</div>
+            <div id="sum-missing" class="stat-value" style="color:var(--amber);">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Misconfigurations</div>
+            <div id="sum-misconfig" class="stat-value" style="color:var(--red);">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Overall Assessment</div>
+            <div id="sum-overall" class="stat-value small">—</div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Security Header Assessment Matrix</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Header Name</th>
+                  <th>Exists</th>
+                  <th>Severity</th>
+                  <th>Observed Value</th>
+                  <th>Assessment &amp; Recommendation</th>
+                </tr>
+              </thead>
+              <tbody id="analyzer-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="analyzer.js"></script>
+</body>
+</html>
