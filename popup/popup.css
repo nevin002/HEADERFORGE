@@ -1,6 +1,6 @@
 body {
-  width: 360px;
-  min-height: 240px;
+  width: 390px;
+  min-height: 250px;
 }
 
 .popup-container {
@@ -44,23 +44,35 @@ body {
   gap: 6px;
 }
 
-.input-row {
+.input-row-3 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 1.1fr 68px;
   gap: 6px;
 }
 
 .domain-row {
   display: flex;
+  align-items: center;
   gap: 6px;
 }
 
-.domain-row input {
+.domain-row input[type="text"] {
   flex: 1;
 }
 
-.popup-card input[type="text"] {
-  padding: 5px 8px;
+.sub-check {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.popup-card input[type="text"],
+.popup-card select {
+  padding: 5px 7px;
   font-size: 12px;
   width: 100%;
 }
@@ -71,12 +83,32 @@ body {
   align-items: center;
 }
 
+.list-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
 .section-label {
   font-size: 11px;
   font-weight: 600;
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.3px;
+}
+
+.btn-link-accent {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-link-accent:hover {
+  text-decoration: underline;
 }
 
 .btn-link-danger {
@@ -97,7 +129,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  max-height: 210px;
+  max-height: 220px;
   overflow-y: auto;
 }
 
@@ -133,8 +165,21 @@ body {
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.icon-btn:hover {
+  color: var(--accent);
 }
 
 .del-btn {

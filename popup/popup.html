@@ -13,7 +13,7 @@
       <div class="popup-brand">
         <img src="../assets/icons/icon32.png" alt="HeaderForge" />
         <span class="popup-title">HeaderForge</span>
-        <span id="status-badge" class="badge badge-green">ON</span>
+        <span id="status-badge" class="badge badge-green">ON · 0 rules</span>
       </div>
       <label class="switch" title="Enable/Disable all rules">
         <input type="checkbox" id="global-toggle" />
@@ -24,23 +24,37 @@
     <div id="popup-alert" class="alert hidden"></div>
 
     <form id="quick-add-form" class="popup-card">
-      <div class="input-row">
-        <input type="text" id="q-name" placeholder="Header Name (e.g. X-Custom-Header)" required />
-        <input type="text" id="q-value" placeholder="Header Value" required />
+      <input type="hidden" id="q-id" />
+      <div class="input-row-3">
+        <input type="text" id="q-name" placeholder="Header Name (e.g. X-Test)" required />
+        <input type="text" id="q-value" placeholder="Header Value" />
+        <select id="q-op" title="Operation">
+          <option value="set">set</option>
+          <option value="append">append</option>
+          <option value="remove">remove</option>
+        </select>
       </div>
       <div class="domain-row">
-        <input type="text" id="q-domain" placeholder="Domain (e.g. localhost)" required />
-        <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+        <input type="text" id="q-domain" placeholder="Domain (e.g. localhost or example.com)" required />
+        <label class="sub-check" title="Also match subdomains (e.g. www.example.com)">
+          <input type="checkbox" id="q-subdomains" />
+          <span>+sub</span>
+        </label>
+        <button type="submit" id="q-submit-btn" class="btn btn-primary btn-sm">+ Add</button>
+        <button type="button" id="q-cancel-btn" class="btn btn-sm hidden">Cancel</button>
       </div>
     </form>
 
     <section class="popup-card">
       <div class="list-header">
-        <span class="section-label">Custom Headers (<span id="hdr-count">0</span>)</span>
-        <button type="button" id="emergency-disable-btn" class="btn-link-danger">Disable All</button>
+        <span class="section-label">Headers (<span id="hdr-count">0</span>)</span>
+        <div class="list-actions">
+          <button type="button" id="verify-btn" class="btn-link-accent" title="Check active Chrome DNR rules & test current site">Verify</button>
+          <button type="button" id="emergency-disable-btn" class="btn-link-danger">Disable All</button>
+        </div>
       </div>
       <div id="headers-list" class="header-mini-list">
-        <div class="muted-text">No custom headers yet.</div>
+        <div class="muted-text">No custom headers yet. Add one above.</div>
       </div>
     </section>
 
